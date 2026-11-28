@@ -1,0 +1,549 @@
+/* =============================================================================
+   Athar · styles (layout & identity lead, 2026-11-06). Phone first, Arabic RTL.
+   Built from DESIGN-SPEC round 2 + DESIGN-SPEC-ADDENDUM-R3:
+   - under 1024px the works are elaya's phone grid: every card one 16:10 tile, two per row, no tall card;
+   - from 1024px the right side card + works column, landscape beside landscape, portrait beside portrait.
+   Every colour lives in the token block below (frontend-abdullah A4). Names the popup CSS uses stay
+   (--ground --surface --ink --accent --media --ease-out, CONTRACT P12).
+   ============================================================================= */
+
+@font-face{font-family:"Thmanyah Sans";src:url(assets/fonts/thmanyahsans-Regular.woff2) format("woff2"),url(assets/fonts/thmanyahsans-Regular.woff) format("woff");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Thmanyah Sans";src:url(assets/fonts/thmanyahsans-Bold.woff2) format("woff2"),url(assets/fonts/thmanyahsans-Bold.woff) format("woff");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Thmanyah Display";src:url(assets/fonts/thmanyahserifdisplay-Bold.woff2) format("woff2"),url(assets/fonts/thmanyahserifdisplay-Bold.woff) format("woff");font-weight:700;font-style:normal;font-display:swap}
+
+/* ---------- tokens ---------- */
+:root{
+  /* colour: ground and surfaces */
+  --ground:#EBEBEB;          /* page (= elaya) */
+  --surface:#FFFFFF;         /* side card (laptop), services card (phone), booking card, popup */
+  --surface-2:#F4F4F3;       /* lighter pixel cells on white, service-link chip */
+  --surface-hover:#F2F2F0;   /* white pill hover on the dark contact card */
+  --media:#DCDCD9;           /* card placeholder until media paints */
+  --night:#161615;           /* «نبدأ؟» card, solid so the plug figure plate matches */
+
+  /* colour: ink ramp (contrast on --ground / --surface) */
+  --ink:#262624;             /* 12.72 / 15.16  headline, titles, labels */
+  --muted:#5B5955;           /* 5.86 / 6.99    status line, lede, items, footer */
+  --soft:#8A8884;            /* 3.54 on white  NON-TEXT only */
+  --on-night:#FFFFFF;        /* white on dark surfaces: 18.11 on --night */
+  --on-night-muted:#CCCCCC;  /* 11.28 on --night */
+  --on-night-line:rgba(255,255,255,.18);
+  --on-night-line-hi:rgba(255,255,255,.4);
+  --night-glow:rgba(255,255,255,.11);
+  --line:rgba(38,38,36,.10); /* 1px hairlines */
+
+  /* colour: the ONE identity accent ("seal vermillion") */
+  --accent:#E8471F;          /* graphics: 3.29 on ground, 3.92 on white, 4.62 on night */
+  --accent-ink:#B5340F;      /* same hue, text-safe: 5.09 on ground, 6.06 on white */
+  --accent-soft:rgba(232,71,31,.14);
+  --trace-2:rgba(232,71,31,.38);
+  --trace-3:rgba(232,71,31,.14);
+
+  /* colour: graphite CTA pill (elaya's pill, darkened so white text passes at every gradient stop) */
+  --graphite-1:#383836;      /* centre: white label 11.75:1 */
+  --graphite-2:#6A6A67;      /* edge:   white label  5.43:1 */
+  --pill-glow:rgba(255,255,255,.30);
+  --pill-glow-hi:rgba(255,255,255,.40);
+
+  /* colour: card overlays */
+  --chip-bg:rgba(26,26,24,.86);     /* type chip, tablet and laptop */
+  --chip-bg-sm:rgba(26,26,24,.6);   /* icon-only type chip on phones (addendum H): white icon 4.57:1 even over white media */
+  --dots-bg:rgba(20,20,19,.42);
+  --dot:rgba(255,255,255,.72);
+  --dot-ring:rgba(255,255,255,.9);
+  --toggle-bg:rgba(255,255,255,.88);
+  --deck-bg:#D7D7D4;
+  --focus-inner:rgba(255,255,255,.92);
+
+  /* colour: popup */
+  --backdrop:rgba(24,24,22,.62);
+  --count-bg:rgba(38,38,36,.78);
+
+  /* colour: hairline line figures (plate = the colour behind each figure) */
+  --fig-edge:#8A8883;  --fig-mid:#B9B7B2;  --fig-lo:#DFDDD8;   /* on white */
+  --fig-g-edge:#7C7A75; --fig-g-mid:#A9A7A2; --fig-g-lo:#D6D4CF; /* on the grey ground (phone hero) */
+  --fig-w-lo:#E6E4E0;                                          /* hero figure on the white side card */
+  --fig-n-edge:#A3A29D; --fig-n-mid:#6D6C68; --fig-n-lo:#3B3B38; /* on night */
+
+  /* pixel grid (hero backdrop) */
+  --px-line:rgba(38,38,36,.05);
+  --px-fill:rgba(255,255,255,.32);  /* on --ground; on the white side card it uses --surface-2 */
+  --cta-h:44px;      /* hero pill height: the hero cells are this size, so the trace row IS the CTA row (42 on laptop) */
+  --hero-pb:40px;    /* hero padding-bottom; the hero grid is anchored to it (0 on laptop) */
+  --star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 3h10v10H3z'/%3E%3Cpath d='M8 .93 15.07 8 8 15.07.93 8z'/%3E%3C/svg%3E");
+
+  /* type */
+  --sans:"Thmanyah Sans","Noto Sans Arabic","Geeza Pro","Segoe UI",Tahoma,sans-serif;
+  --display:"Thmanyah Display","Thmanyah Sans","Noto Naskh Arabic","Geeza Pro",serif;
+  --fs-h1:clamp(32px, calc(23px + 2.5vw), 35px);  /* 32.4 @375 · 32.75 @390 · 33.75 @430 · 35 @768 */
+  --lh-h1:1.15;
+  --fw-h1:400;
+  --fs-status:16px;
+  --fs-lede:16px;
+  --fs-body:16px;
+  --fs-chip:12px;
+  --fs-small:13px;
+  --fs-label:14px;
+  --fs-h2:24px;
+  --fs-sv-title:18px;
+  --fs-sv-items:14px;
+  --fs-contact:clamp(36px, calc(28px + 2vw), 44px);
+  --fs-brand:28px;
+
+  /* space */
+  --gutter:20px;      /* phone + tablet side gutter (= elaya) */
+  --gap:12px;         /* works grid, both axes (= elaya) */
+  --edge:20px;        /* outer page edge on the side-card side (laptop: fluid) */
+  --works-edge:20px;  /* outer page edge on the works side */
+  --space-section:clamp(40px, calc(20px + 6vw), 64px);
+
+  /* radius */
+  --r-card:20px;
+  --r-btn:14px;
+  --r-chip:calc(var(--r-btn) - 6px);   /* icon chip inside a pill: 6px inset, so 14 - 6 = 8 (concentric) */
+  --r-inner:12px;
+  --chip-dot:24px;    /* icon-only type chip on phones: a circle whose centre sits on the card corner's 20px radius centre */
+
+  /* shadow (flat system: cards and side card carry none) */
+  --shadow-pop:0 24px 64px rgba(0,0,0,.28);
+  --shadow-bar:0 4px 8px rgba(0,0,0,.10);
+  --shadow-nav:0 2px 8px rgba(0,0,0,.14);
+
+  /* motion */
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --ease-quart:cubic-bezier(.25,1,.5,1);
+
+  /* layers */
+  --z-open:3;
+  --z-label:4;
+  --z-control:5;
+  --z-sticky:10;
+  --z-bar:20;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:24px;scroll-padding-bottom:96px}
+/* popup open: the page stops scrolling but keeps the scrollbar's room, so classic-scrollbar screens do not shift */
+html:has(.viewer[open]){overflow:hidden;scrollbar-gutter:stable}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:var(--fs-body);line-height:1.6;font-synthesis:none;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0}
+h1,h2,h3{text-wrap:balance}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+a,button{touch-action:manipulation;-webkit-tap-highlight-color:var(--accent-soft)}
+bdi{unicode-bidi:isolate}
+svg:has(> use){width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+::selection{background:var(--accent-soft)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.skip-link{position:fixed;top:max(12px,env(safe-area-inset-top,0px));inset-inline-start:max(12px,env(safe-area-inset-right,0px));z-index:calc(var(--z-bar) + 1);padding:10px 16px;border-radius:10px;background:var(--ink);color:var(--on-night);transform:translateY(-200%);transition:transform .2s var(--ease-out)}
+.skip-link:focus{transform:none}
+#work,#services,#contact{scroll-margin-top:24px}
+
+/* ---------- page (phone) ---------- */
+.page{max-width:1600px;margin-inline:auto;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-inline-start:max(var(--gutter),env(safe-area-inset-right,0px));padding-inline-end:max(var(--gutter),env(safe-area-inset-left,0px))}
+.main{min-width:0}
+
+/* ---------- bar ---------- */
+.bar{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px;min-height:56px;padding-top:4px}
+.mark{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-family:var(--display);font-weight:700;font-size:var(--fs-brand);line-height:1;color:var(--ink)}
+.mark-sub{font-family:var(--sans);font-size:12px;font-weight:400;line-height:1;color:var(--muted);transform:translateY(3px)}
+.fig{--hairline-plate:var(--surface);--hairline-hi:var(--accent);--hairline-edge:var(--fig-edge);--hairline-mid:var(--fig-mid);--hairline-lo:var(--fig-lo);--hairline-stroke:1}
+.fig-hero{flex:none;width:48px;margin:0;touch-action:pan-y;--hairline-plate:var(--ground);--hairline-lo:var(--fig-g-lo);--hairline-mid:var(--fig-g-mid);--hairline-edge:var(--fig-g-edge);--hairline-stroke:1.15}
+.nav{display:flex;align-items:center;gap:2px;font-size:14px;line-height:1.2;color:var(--muted)}
+.nav a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding-inline:6px;transition:color .2s}
+.nav a:hover{color:var(--ink)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;padding-block:20px var(--hero-pb)}
+.badge{display:flex;align-items:center;gap:8px;font-size:var(--fs-status);line-height:1.3;color:var(--muted)}
+.badge::before{content:"";width:16px;height:16px;flex:none;background:var(--accent);-webkit-mask:var(--star) center/contain no-repeat;mask:var(--star) center/contain no-repeat}
+.h1{margin-top:20px;max-width:16em;font-family:var(--sans);font-weight:var(--fw-h1);font-size:var(--fs-h1);line-height:var(--lh-h1);letter-spacing:0;color:var(--ink)}
+.lede{margin-top:12px;max-width:34em;font-size:var(--fs-lede);line-height:1.6;color:var(--muted);text-wrap:pretty}
+/* Arabic phrases that must not split across lines (round-1 CR3, round-2 CR2-3): «لشاشات المعارض»، «وعروض تقديمية للشركات.» in
+   the lede, and «وعروض تقديمية» and «للشركات في الرياض.» in the H1, stay whole at every width. */
+.nw,.nw-m{white-space:nowrap}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:24px}
+/* phones and tablets: the hero keeps WhatsApp; booking lives in #book (R13) */
+.hero [data-cal]{display:none}
+
+/* ---------- pixel grid: square cells the size of the pill beside it, a few lighter cells, and a three-cell vermillion trace ON the pill's row ---------- */
+.px{position:absolute;z-index:-1;display:grid;grid-template-columns:repeat(auto-fill,var(--pxc));justify-content:center;grid-template-rows:repeat(var(--rows),var(--pxc));grid-auto-rows:0;overflow:hidden;pointer-events:none}
+.px i{box-shadow:inset -1px -1px 0 var(--px-line)}
+.px i:nth-child(7n+5),.px i:nth-child(11n+8),.px i:nth-child(13n+3){background:var(--px-fill)}
+/* the trace: solid in the end column, then two fading steps toward the pill (beats the nth-child fills) */
+.px i.t1,.px i.t2,.px i.t3{grid-row:var(--trace)}
+.px i.t1{grid-column:-2 / -1;background:var(--accent)}
+.px i.t2{grid-column:-3 / -2;background:var(--trace-2)}
+.px i.t3{grid-column:-4 / -3;background:var(--trace-3)}
+/* hero: rows counted from the CTA, not from the top. The last (rows - trace) rows sit below the CTA row. */
+.px-hero{--pxc:var(--cta-h);--rows:9;--trace:8;
+  inset-inline:calc(-1 * var(--gutter));inset-block-end:calc(var(--hero-pb) - (var(--rows) - var(--trace)) * var(--pxc));
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,black 30%,black calc(100% - (var(--rows) - var(--trace)) * var(--pxc)),transparent 100%);
+  mask-image:linear-gradient(to bottom,transparent 0,black 30%,black calc(100% - (var(--rows) - var(--trace)) * var(--pxc)),transparent 100%)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding-block:6px;padding-inline:18px 6px;border:0;border-radius:var(--r-btn);font-family:var(--sans);font-size:16px;font-weight:400;line-height:1.2;cursor:pointer;transition:transform .25s var(--ease-out),box-shadow .25s var(--ease-out),background-color .25s}
+.btn-main{color:var(--on-night);background:radial-gradient(78% 93% at 50% 50%,var(--graphite-1) 0%,var(--graphite-2) 100%);box-shadow:inset 0 0 7px 3px var(--pill-glow)}
+.btn-main svg{width:32px;height:32px;padding:8px;border-radius:var(--r-chip);background:var(--accent);color:var(--on-night);transition:transform .3s var(--ease-out)}
+.btn-main:hover{box-shadow:inset 0 0 9px 4px var(--pill-glow-hi)}
+.btn-main:hover svg{transform:translateX(-3px)}
+.btn:active{transform:scale(.98)}
+.btn-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding-block:8px;color:var(--muted);transition:color .2s}
+.btn-link:hover{color:var(--accent-ink)}
+
+/* ---------- works grid ----------
+   Phones and tablets (< 1024): elaya's phone grid copied. Every card is the same 16:10 tile, two per row, gap 12;
+   media cover the tile and --pos-m places each work on its subject (portrait works show a landscape slice; the popup shows them whole).
+   The lone card of an odd count (.wc-full) spans both columns as one wide 16:10 tile. */
+.wall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);container-type:inline-size}
+.row-mixed{display:contents}
+.wc{position:relative;width:100%;aspect-ratio:16/10;border-radius:var(--r-card);overflow:hidden;isolation:isolate;background:var(--media);margin:0}
+.wc-full{grid-column:1 / -1}
+.media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos-m,50% 50%);display:block;transition:transform .6s var(--ease-quart)}
+.wc-open{position:absolute;inset:0;z-index:var(--z-open);display:block;width:100%;height:100%;margin:0;padding:0;border:0;border-radius:inherit;background:transparent;cursor:pointer}
+.wc-open:focus-visible{outline:3px solid var(--accent);outline-offset:-3px;box-shadow:inset 0 0 0 6px var(--focus-inner)}
+.type{position:absolute;inset-block-end:8px;inset-inline-start:8px;z-index:var(--z-label);display:inline-flex;align-items:center;gap:5px;min-height:24px;padding:3px 9px;border-radius:999px;background:var(--chip-bg);color:var(--on-night);font-size:var(--fs-chip);font-weight:700;line-height:1.2;white-space:nowrap;pointer-events:none}
+.type svg{width:13px;height:13px}
+.veil{position:absolute;inset-inline:8px;inset-block-end:8px;z-index:var(--z-label);display:flex;align-items:flex-end;justify-content:space-between;gap:8px;pointer-events:none}
+.pill{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.veil .rnd{display:none}
+.rnd{position:relative;flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:0;padding:0;cursor:pointer;color:var(--ink);background:var(--surface);transition:color .2s,transform .25s var(--ease-out)}
+.rnd:hover{color:var(--accent-ink)}
+.rnd:active{transform:scale(.94)}
+.rnd-sm{position:absolute;inset-block-start:8px;inset-inline-end:8px;z-index:var(--z-control);width:30px;height:30px;background:var(--toggle-bg)}
+.rnd-sm::before{content:"";position:absolute;inset:-7px;border-radius:50%}
+.rnd-sm svg{width:12px;height:12px}
+/* the film's own title and logo sit top-left (the end side): its pause control moves to the top-start corner */
+.tog-start .rnd-sm{inset-inline-end:auto;inset-inline-start:8px}
+.deck{overflow:hidden;direction:ltr;background:var(--deck-bg)}
+.deck-track{display:flex;height:100%;transition:transform .45s var(--ease-out)}
+.deck-track img{flex:none;width:100%;height:100%;object-fit:cover;object-position:var(--pos-m,50% 50%);-webkit-user-drag:none}
+.deck-top .deck-track img{object-position:50% 0}
+.dots{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:var(--z-label);display:flex;align-items:center;gap:4px;padding:4px 6px;border-radius:999px;background:var(--dots-bg)}
+.dots i{width:5px;height:5px;border-radius:3px;background:var(--dot)}
+.dots i.on{width:12px;background:var(--accent);box-shadow:0 0 0 1px var(--dot-ring)}
+
+/* ---------- services (phone: white card after the works) ---------- */
+.services-block{margin-top:var(--space-section);padding:24px 20px 8px;border-radius:var(--r-card);background:var(--surface)}
+.services-block .h2{font-family:var(--sans);font-weight:700;font-size:var(--fs-h2);line-height:1.25;color:var(--ink)}
+.services{display:grid;margin-top:8px}
+.sv{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:16px;row-gap:2px;align-items:center;padding-block:16px;border-block-start:1px solid var(--line)}
+.sv:first-child{border-block-start:0}
+.fig-sv{grid-row:1 / span 3;grid-column:1;align-self:center;width:56px;margin:0;--hairline-plate:var(--surface)}
+.sv h3{grid-column:2;font-family:var(--sans);font-size:var(--fs-sv-title);font-weight:700;line-height:1.35;color:var(--ink)}
+.service-items{grid-column:2;list-style:none;margin:0;padding:0;font-size:var(--fs-sv-items);line-height:1.6;color:var(--muted)}
+.service-items li{display:inline}
+.service-items li:not(:last-child)::after{content:"، "}
+.service-link{grid-column:2;justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;font-weight:700;line-height:1.2;color:var(--ink);transition:color .2s}
+.service-link svg{width:16px;height:16px;color:var(--accent);transition:transform .25s var(--ease-out)}
+.service-link:hover{color:var(--accent-ink)}
+.service-link:hover svg{transform:translateX(-2px)}
+
+/* ---------- contact «نبدأ؟» (phone: dark card) ---------- */
+.contact{margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 16px;padding:24px 20px 20px;border-radius:var(--r-card);color:var(--on-night);background:var(--night) radial-gradient(90% 120% at 100% 0%,var(--night-glow),transparent 62%)}
+.contact .h2{font-family:var(--display);font-weight:700;font-size:var(--fs-contact);line-height:1.1;color:var(--on-night)}
+.fig-contact{width:72px;margin:0;--hairline-plate:var(--night);--hairline-lo:var(--fig-n-lo);--hairline-mid:var(--fig-n-mid);--hairline-edge:var(--fig-n-edge)}
+.contact .cta{grid-column:1 / -1;margin-top:12px;gap:4px 16px}
+.contact .btn-main{flex:1 1 100%;justify-content:space-between;color:var(--ink);background:var(--surface);box-shadow:none}
+.contact .btn-main:hover{background:var(--surface-hover)}
+/* email (config.js): one extra row; on phones and tablets the link is its own grid row (a hidden link creates no row) */
+.cta-more{display:contents}
+.contact .btn-link{grid-column:1 / -1;justify-self:center;color:var(--on-night-muted)}
+.contact .btn-link:hover{color:var(--on-night)}
+
+/* ---------- booking slot (R13): shown only when a booking link is live (fails closed without :has) ---------- */
+.book{display:none;margin-top:12px;padding:20px;border-radius:var(--r-card);background:var(--surface)}
+.book:has([data-cal]:not([hidden])){display:block}
+.book .btn{width:100%;justify-content:space-between}
+
+/* ---------- footer and phone WhatsApp bar ---------- */
+.foot{display:flex;justify-content:space-between;gap:16px;padding-block:24px calc(92px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:var(--fs-small)}
+.wa-bar{position:fixed;inset-inline-start:max(12px,env(safe-area-inset-right,0px));inset-inline-end:max(12px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:var(--z-bar);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px;padding-inline-start:16px;border-radius:18px;background:var(--surface);box-shadow:var(--shadow-bar);transform:translateY(140%);transition:transform .35s var(--ease-out)}
+.wa-bar.show{transform:none}
+.wa-bar .mark{font-size:25px}
+.wa-bar .btn{min-height:44px;font-size:15px}
+
+/* ---------- popup (contract P01..P13 kept; M1, M6, M9 fixed) ---------- */
+.viewer{--vw:min(1040px,calc(100vw - 32px));width:var(--vw);max-width:none;max-height:calc(100dvh - 32px);margin:auto;padding:0;border:0;border-radius:var(--r-card);overflow:hidden;background:var(--surface);color:var(--ink);box-shadow:var(--shadow-pop)}
+.viewer.is-tall{--vw:min(720px,calc(100vw - 32px))}
+.viewer[open]{display:flex;flex-direction:column;animation:pop-in .32s var(--ease-out)}
+.viewer::backdrop{background:var(--backdrop);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+@keyframes pop-in{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.viewer-bar{flex:none;display:flex;align-items:center;gap:12px;padding:12px;padding-inline-start:16px}
+.viewer-bar .type{position:static}
+.viewer-bar .rnd{background:var(--ground)}
+.viewer-h{flex:1;min-width:0;font-size:16px;font-weight:700;line-height:1.35;text-wrap:balance}
+.viewer-stage{--mh:min(66dvh,calc(100dvh - 220px));position:relative;flex:none;background:var(--ground)}
+.viewer-strip{display:flex;align-items:center;gap:12px;max-height:calc(var(--mh) + 24px);padding:12px 16px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain;scrollbar-width:none}
+.viewer-strip::-webkit-scrollbar{display:none}
+.viewer-strip:focus{outline:none}
+.is-single .viewer-strip{justify-content:center}
+.viewer-item{flex:none;display:block;width:min(100%,calc(var(--mh) * var(--rn)));height:auto;aspect-ratio:var(--r);border-radius:var(--r-inner);background:var(--media);scroll-snap-align:center;object-fit:contain}
+video.viewer-item{background:black}
+.viewer-nav{position:absolute;top:50%;z-index:2;margin-top:-22px;box-shadow:var(--shadow-nav)}
+.viewer-prev{inset-inline-start:10px}
+.viewer-next{inset-inline-end:10px}
+.viewer-nav:disabled{opacity:0;pointer-events:none}
+.is-single .viewer-nav,.is-single .viewer-count{display:none}
+.viewer-count{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);padding:3px 10px;border-radius:999px;background:var(--count-bg);color:var(--on-night);font-size:12px;font-weight:700;line-height:1.5;pointer-events:none}
+.viewer-count:empty{display:none}
+.viewer-offer{flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;padding:14px 16px 16px}
+.offer-text{flex:1 1 260px;min-width:0}
+.offer-k{color:var(--accent-ink);font-size:13px;font-weight:700;line-height:1.4}
+.offer-t{font-size:16px;font-weight:700;line-height:1.5;text-wrap:pretty}
+.offer-cta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}
+.offer-cta .btn{min-height:48px}
+
+@media (hover:hover) and (pointer:fine){
+  .wc:hover .media{transform:scale(1.02)}
+}
+@media (max-width:767px){
+  .viewer,.viewer.is-tall{--vw:100vw;max-height:calc(100dvh - 24px);margin:auto 0 0;border-radius:20px 20px 0 0}
+  .viewer[open]{animation-name:sheet-in}
+  .viewer-stage{--mh:min(58dvh,calc(100dvh - 330px))}
+  .viewer-strip{padding-inline:12px}
+  /* a set that mixes landscape and portrait (Jamal): figures.js sets the strip's height to the item in view, interpolated
+     while swiping, so a landscape still never sits in a tall grey box (round-1 CR4). Items keep their own size and top-align. */
+  .viewer-strip.is-fit{align-items:flex-start}
+  .viewer-nav{display:none}
+  .viewer-offer{padding-bottom:max(16px,env(safe-area-inset-bottom,0px))}
+  .offer-cta,.offer-cta .btn{width:100%}
+  .offer-cta{justify-content:center}
+  .offer-cta .btn{justify-content:space-between}
+  /* phone tiles (addendum H): elaya's tiles carry nothing, so ours keep one quiet mark: the type as an icon-only circle in
+     the start corner, concentric with the 20px card corner (centre 20px from both edges, so inset = 20 - 12 = 8).
+     The type text stays in the DOM for screen readers and the popup (.type-t, clipped). The pause toggle and the deck dots
+     stay in the DOM for main.js (CONTRACT H07, H08) and are only not shown here; tablet and laptop keep them. */
+  .wc .type{inset-block-end:calc(var(--r-card) - var(--chip-dot) / 2);inset-inline-start:calc(var(--r-card) - var(--chip-dot) / 2);width:var(--chip-dot);height:var(--chip-dot);min-height:0;padding:0;gap:0;justify-content:center;border-radius:50%;background:var(--chip-bg-sm)}
+  .wc .type svg{width:12px;height:12px}
+  .wc .type-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .wc .rnd-sm,.wc .dots{display:none}
+}
+@keyframes sheet-in{from{transform:translateY(100%)}to{transform:none}}
+/* very small phones (320..359): the bar keeps one line */
+@media (max-width:359px){
+  .bar{gap:0 6px}
+  .mark{font-size:24px}
+  .fig-hero{width:36px}
+  .nav a{padding-inline:3px}
+}
+
+/* ---------- tablet 768..1023 ---------- */
+@media (min-width:768px){
+  .fig-hero{width:56px}
+  .services{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+  .sv:nth-child(2){border-block-start:0}
+  .contact{grid-template-columns:auto minmax(0,1fr) auto;padding:20px 24px}
+  .contact .cta{grid-column:auto;margin-top:0;flex-wrap:nowrap}
+  .contact .btn-main{flex:none}
+}
+
+/* ---------- laptop >= 1024: right side card + works column ---------- */
+@media (min-width:1024px){
+  :root{
+    --edge:clamp(12px, calc(2.73vw - 19.3px), 20px);      /* side-card side: 12 @1024..1147 · 15.6 @1280 · 18 @1366 · 20 @1440 */
+    --works-edge:20px;                                    /* works side stays 20 like elaya */
+    --side:clamp(300px, calc(22vw + 76px), 392px);        /* 301 @1024 (29.4%) · 328 @1147 (28.6%) · 392 @1440 (27.2%) */
+    --side-pad:clamp(20px, calc(2.73vw - 7.3px), 32px);
+    /* round-2 CR2-3/CR2-4: the phone's weight (400) and two lines split at the phrase boundary, «تصميم وموشن وعروض تقديمية» /
+       «للشركات في الرياض.». The size follows the side card's text width (the first line is 12.97em at 400), with 2.5% to spare:
+       20 @1024 · 21.7 @1147 · 23.6 @1280 · 25 @1366 · 24.7 @1440 and wider. Tall screens from 1280 get the three phone lines (below). */
+    --fs-h1:clamp(20px, calc((var(--side) - 2 * var(--side-pad)) / 13.3), 26px);
+    --lh-h1:1.25;
+    --fw-h1:400;
+    --fs-brand:30px;
+    --fs-sv-title:16px;
+    --fs-sv-items:14px;
+    --cta-h:42px;
+    --hero-pb:0px;
+  }
+  .page{display:grid;grid-template-columns:var(--side) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:var(--gap);align-items:start;padding:var(--edge);padding-inline-end:var(--works-edge)}
+  .side{grid-column:1;grid-row:1 / -1;position:sticky;top:var(--edge);z-index:var(--z-sticky);display:flex;flex-direction:column;height:calc(100vh - 2 * var(--edge));height:calc(100svh - 2 * var(--edge));padding:var(--side-pad);border-radius:var(--r-card);background:var(--surface);overflow:hidden auto;scrollbar-width:none}
+  .side::-webkit-scrollbar{display:none}
+  .main{grid-column:2;grid-row:1}
+  .book{grid-column:2;grid-row:2;margin-top:var(--gap)}
+  .foot{grid-column:2;grid-row:3;padding:12px 4px 0}
+  .wa-bar{display:none}
+
+  .bar{min-height:48px;padding-top:0}
+  .nav{display:none}
+  .fig-hero{width:56px;--hairline-plate:var(--surface);--hairline-lo:var(--fig-w-lo)}
+  .hero{padding-block:18px var(--hero-pb)}
+  .h1{margin-top:16px;max-width:none}
+  .lede{margin-top:10px}
+  .cta{margin-top:20px}
+  /* R13: once main.js has set a calendar link (it adds target), the hero pill becomes the booking pill and
+     WhatsApp stays in the «نبدأ؟» strip. Until then the hero keeps WhatsApp. No :has() needed. */
+  .hero [data-cal][target]{display:inline-flex}
+  .hero [data-cal][target] ~ [data-wa]{display:none}
+  .btn{min-height:40px}
+  .btn-main svg{width:30px;height:30px;padding:7px}
+  /* side-card grid: 42px cells (= the 42px pill), 5 rows below the CTA row run under the services block */
+  .px-hero{--rows:11;--trace:6;--px-fill:var(--surface-2);inset-inline:calc(-1 * var(--side-pad))}
+
+  /* works: each row keeps one orientation and one box (--r); landscape beside landscape, portrait beside portrait.
+     Cards are never taller than the screen, and the cap never trims more than 12%. */
+  .wc{aspect-ratio:var(--r);max-height:max(calc(100svh - 2 * var(--edge)), calc((100cqw - var(--gap)) / 2 / (var(--r)) * .88))}
+  .media,.deck-track img{object-position:var(--pos,50% 50%)}
+  /* row 4: a 4:5 film beside a 9:16 booklet share one height; widths follow the ratios (80 : 56.25, about 59 / 41), nothing cropped */
+  .row-mixed{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,80fr) minmax(0,56.25fr);gap:var(--gap)}
+  .row-mixed .wc{max-height:max(calc(100svh - 2 * var(--edge)), calc((100cqw - var(--gap)) / 1.3625 * .88))}
+  .wc-full{max-height:max(calc(100svh - 2 * var(--edge)), calc(100cqw / (var(--r)) * .88))}
+  .type{inset-block-end:12px;inset-inline-start:12px;min-height:28px;padding:4px 11px;font-size:13px}
+  .type svg{width:14px;height:14px}
+  .rnd-sm{inset-block-start:12px;inset-inline-end:12px;width:32px;height:32px}
+  .tog-start .rnd-sm{inset-inline-end:auto;inset-inline-start:12px}
+  .rnd-sm::before{inset:-6px}
+  .dots{top:12px}
+  /* laptop tiles carry only the type chip at rest (round-1 CR5, elaya's clean tiles). With a mouse, the pause control and the
+     deck dots appear on hover or keyboard focus; a paused film keeps its play control in view. The toggle never leaves the DOM
+     or the tab order (WCAG 2.2.2). Touch screens of 1024 and wider keep them always on. Reads main.js's toggle label. */
+  @media (hover:hover) and (pointer:fine){
+    .wc .rnd-sm{opacity:0;transition:opacity .2s var(--ease-out),color .2s,transform .25s var(--ease-out)}
+    .wc .dots{opacity:0;transition:opacity .2s var(--ease-out)}
+    .wc:hover .rnd-sm,.wc:focus-within .rnd-sm,.wc .rnd-sm[aria-label="شغّل الفيديو"],
+    .wc:hover .dots,.wc:focus-within .dots{opacity:1}
+  }
+
+  /* services: compact rows inside the side card, type at elaya's sidebar sizes (16 title, 14 items) */
+  .services-block{position:relative;z-index:1;margin-top:auto;padding:12px 0 0;border-radius:0;background:var(--surface);border-block-start:1px solid var(--line)}
+  .services-block .h2{font-size:var(--fs-label);line-height:1.4;color:var(--muted)}
+  .services{grid-template-columns:minmax(0,1fr);margin-top:2px}
+  .sv{grid-template-columns:40px minmax(0,1fr) 28px;column-gap:12px;row-gap:0;padding-block:8px}
+  .sv:nth-child(2){border-block-start:1px solid var(--line)}
+  .fig-sv{grid-row:1 / span 2;width:40px}
+  .sv h3{line-height:1.35}
+  .service-items{line-height:1.6}
+  .service-link{grid-column:3;grid-row:1 / span 2;justify-self:end;width:28px;height:28px;min-height:0;justify-content:center;border-radius:50%;background:var(--surface-2);color:var(--ink);transition:background-color .2s,color .2s}
+  .service-link .sl-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .service-link::before{content:"";position:absolute;inset:0}
+  .service-link svg{width:14px;height:14px;color:currentColor}
+  .sv:hover .service-link,.service-link:focus-visible{background:var(--accent);color:var(--on-night)}
+  .sv:hover h3{color:var(--accent-ink)}
+
+  /* contact: one dark strip at the foot of the side card */
+  .contact{position:relative;z-index:1;margin-top:10px;grid-template-columns:minmax(0,1fr) auto auto;gap:0 10px;padding:8px;padding-inline-start:16px;border-radius:14px;background:var(--night) radial-gradient(60% 140% at 100% 0%,var(--night-glow),transparent 70%)}
+  .contact .h2{font-size:24px;line-height:1.2}
+  .fig-contact{width:48px}
+  .contact .cta{display:contents}
+  .contact .btn-main{grid-column:3;grid-row:1;min-height:40px;padding-inline:14px 5px;font-size:var(--fs-label);justify-content:center}
+  .contact .btn-main svg{width:30px;height:30px;padding:7px;border-radius:calc(var(--r-btn) - 5px)}
+  /* email (config.js): one extra row under the pill */
+  .cta-more{display:flex;flex-wrap:wrap;gap:0 6px;grid-column:1 / -1;grid-row:2}
+  .cta-more .btn-link{flex:1 1 auto;justify-content:center;gap:6px;min-height:34px;margin-top:6px;padding:6px 10px;border-radius:9px;box-shadow:inset 0 0 0 1px var(--on-night-line);font-size:var(--fs-label);line-height:1.2;white-space:nowrap}
+  .cta-more .btn-link:hover{color:var(--on-night);box-shadow:inset 0 0 0 1px var(--on-night-line-hi)}
+  .cta-more .btn-link svg{width:16px;height:16px}
+
+  @media (hover:hover){
+    .wc .pill{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;max-width:calc(100% - 48px);padding:6px 12px;border-radius:12px;background:var(--surface);color:var(--ink);font-size:14px;font-weight:700;line-height:1.35}
+    .wc .veil{inset-block-end:48px;opacity:0;transform:translateY(6px);transition:opacity .2s,transform .3s var(--ease-out)}
+    .wc .veil .rnd{display:none}
+    .wc:hover .veil,.wc:focus-within .veil{opacity:1;transform:none}
+  }
+}
+/* tall screens: more rows below the CTA so the cells reach the services instead of plain white */
+/* tall laptop screens from 1280 (1440x900 and up): the H1 keeps the phone's three lines at up to 30px (round-2 CR2-3/CR2-4);
+   the extra line comes out of the free band above the services, which only exists from about 860px of height */
+@media (min-width:1280px) and (min-height:900px){
+  :root{--fs-h1:clamp(26px, calc(2.3125vw - 3.3px), 30px)}  /* 26.3 @1280 · 28.3 @1366 · 30 @1440 and wider */
+}
+@media (min-width:1024px) and (min-height:1000px){
+  .px-hero{--rows:14}
+}
+/* short laptop screens (Abdullah's 1147x631, 1024x768, 1280x720, 1366x768): same content, tighter rhythm, no service figures.
+   Round-2 height sweep (560 to 1000px, with and without the email row): with the service figures the card ran over between
+   821 and 970px, so this rhythm now reaches 859px of height, and 939px for narrow side cards (under 1366). The lede shows at
+   14px from 701px of height and steps out below it (round-2 CR2-5); with an email row it steps out up to 740px. */
+@media (min-width:1024px) and (max-height:859px), (min-width:1024px) and (max-width:1365px) and (max-height:939px){
+  :root{--side-pad:clamp(18px, calc(1.6vw + 2px), 22px)}
+  .lede{display:none}
+  .bar{min-height:40px}
+  .hero{padding-top:10px}
+  .h1{margin-top:10px}
+  .cta{margin-top:14px}
+  .services-block{padding-top:6px}
+  .services-block .h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .fig-sv{display:none}
+  .sv{grid-template-columns:minmax(0,1fr) 28px;padding-block:5px}
+  .sv h3,.service-items{grid-column:1}
+  .service-link{grid-column:2}
+  .contact{margin-top:8px;padding:6px;padding-inline-start:14px}
+  .cta-more .btn-link{min-height:34px;margin-top:5px}
+}
+@media (min-width:1024px) and (min-height:701px) and (max-height:859px), (min-width:1024px) and (max-width:1365px) and (min-height:701px) and (max-height:939px){
+  .lede{display:block;margin-top:6px;font-size:14px;line-height:1.5}
+}
+@media (min-width:1024px) and (max-height:740px){
+  .side:has(.cta-more > :not([hidden])) .lede{display:none}
+}
+/* 700px of height or less: the H1 stops at 22px (1147 keeps its 21.6) and the CTA row comes up 4px (round-2 sweep) */
+@media (min-width:1024px) and (max-height:700px){
+  :root{--fs-h1:clamp(20px, calc((var(--side) - 2 * var(--side-pad)) / 13.3), 22px)}
+  .cta{margin-top:10px}
+}
+@media (min-width:1024px) and (max-height:640px){
+  .sv{padding-block:3px}
+  .bar{min-height:34px}
+  /* an email row present (config.js): win back its 39px from the service rows */
+  .side:has(.cta-more > :not([hidden])){--fs-sv-items:13px}
+  .side:has(.cta-more > :not([hidden])) .sv{padding-block:2px}
+}
+/* an email row present between 641 and 690px of height (round-2 sweep: up to 37px over): the 640px rhythm reaches up to 690 */
+@media (min-width:1024px) and (max-height:690px){
+  .side:has(.cta-more > :not([hidden])){--fs-sv-items:13px}
+  .side:has(.cta-more > :not([hidden])) .sv{padding-block:2px}
+  .side:has(.cta-more > :not([hidden])) .bar{min-height:34px}
+  .side:has(.cta-more > :not([hidden])) .cta{margin-top:8px}
+}
+/* 14px items still fit Abdullah's 1147x631; 13px only below 621px of height */
+@media (min-width:1024px) and (max-height:620px){
+  :root{--fs-sv-items:13px}
+  .sv{padding-block:2px}
+  /* an email row present: the row wins over the item lists (titles and chips stay) */
+  .side:has(.cta-more > :not([hidden])) .service-items{display:none}
+  .side:has(.cta-more > :not([hidden])) .sv{padding-block:6px}
+}
+/* wide side cards (1200 and up) with an email row: the row wins over the item lists up to 640px (round-2 sweep: 11px over) */
+@media (min-width:1200px) and (max-height:640px){
+  .side:has(.cta-more > :not([hidden])) .service-items{display:none}
+  .side:has(.cta-more > :not([hidden])) .sv{padding-block:6px}
+}
+/* very short windows (600px or less): the service rows keep their titles and chips, the item lists step out, so nothing
+   sits below the card edge; a thin scrollbar stays as the cue if a window is shorter still */
+@media (min-width:1024px) and (max-height:600px){
+  .service-items{display:none}
+  .sv{padding-block:6px}
+  .side{scrollbar-width:thin;scrollbar-color:var(--soft) transparent}
+  .side::-webkit-scrollbar{display:block;width:6px}
+  .side::-webkit-scrollbar-thumb{border-radius:3px;background:var(--soft)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .px-hero i.t1,.px-hero i.t2,.px-hero i.t3{animation:trace-in .7s var(--ease-quart) both}
+  .px-hero i.t1{animation-delay:.2s}
+  .px-hero i.t2{animation-delay:.35s}
+  .px-hero i.t3{animation-delay:.5s}
+}
+@keyframes trace-in{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+/* laptop service rows (Abdullah 2026-11-07): the line figure takes the chat chip's place at every height;
+   the whole row still opens WhatsApp through the link's overlay */
+@media (min-width:1024px){
+  .sv{grid-template-columns:minmax(0,1fr) 40px;column-gap:12px}
+  .sv h3,.service-items{grid-column:1}
+  .fig-sv{display:block;grid-column:2;grid-row:1 / span 2;width:40px;align-self:center}
+  .service-link{grid-column:1;grid-row:1;width:0;height:0;min-height:0;padding:0;overflow:visible;background:none}
+  .service-link svg{display:none}
+  .sv:hover .service-link,.service-link:focus-visible{background:none}
+  .sv:has(.service-link:focus-visible){outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+  .sv:hover h3{color:var(--accent-ink)}
+}
+/* short laptop screens: the figure column matches the old chip column (28 + 12), so the item lists keep their line breaks */
+@media (min-width:1024px) and (max-height:859px), (min-width:1024px) and (max-width:1365px) and (max-height:939px){
+  .sv{grid-template-columns:minmax(0,1fr) 30px;column-gap:10px}
+  .fig-sv{width:30px}
+}
