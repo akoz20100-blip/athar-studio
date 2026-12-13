@@ -26,21 +26,36 @@
   };
 
   window.WORKS = {
-    abunayyan: { offer: OFFER.booth, media: [film(W + "abunayyan-film.mp4", W + "abunayyan-film-poster.jpg", 864, 1080, true)] },
     atheer: {
       offer: OFFER.web, href: "https://atheer-portfolio-puce.vercel.app",
       media: [{ kind: "page", src: "assets/img/atheer-site.jpg", w: 1100, h: 687, alt: "الصفحة الرئيسية لموقع أثير الزهراني" }]
     },
-    "kidana-nasma": { offer: OFFER.brand, media: [film(W + "kidana-nasma-film.mp4", W + "kidana-nasma-film-poster.jpg", 720, 1280, true)] },
     "dimora-site": {
       offer: OFFER.web, href: "https://automation-projects-separated.vercel.app",
       media: [{ kind: "page", src: "assets/img/dimora-site.jpg", w: 1100, h: 688, alt: "واجهة موقع ديمورا ريزيدنس" }]
     },
-    "37-film": { offer: OFFER.brand, media: [film(W + "37event-film.mp4", W + "37event-film-poster.jpg", 1280, 720)] },
+    brivelle: {
+      offer: OFFER.web,
+      media: [
+        { kind: "page", src: W + "brivelle/site-hero.jpg", w: 1600, h: 1000, alt: "الصفحة الرئيسية لمنصة بريڤيل" },
+        { kind: "page", src: W + "brivelle/site-pricing.jpg", w: 1600, h: 1000, alt: "صفحة الباقات في منصة بريڤيل" }
+      ]
+    },
     "dimora-guide": { offer: OFFER.guide, media: pages(W + "dimora-guide/", ["01", "02", "06", "07", "09", "10", "11", "12", "14"], ".jpg", 720, 1280) },
     "37-deck": { offer: OFFER.deck, media: pages(W + "37deck/", range(1, 15).map(function (n) { return String(n).padStart(2, "0"); }), ".jpg", 1600, 900) },
-    "kidana-breeze": { offer: OFFER.brand, media: [film(W + "kidana-breeze-film.mp4", W + "kidana-breeze-film-poster.jpg", 720, 1280, true)] },
 
+    motion: {
+      offer: OFFER.brand,
+      media: [
+        film(W + "upc/motion.mp4", W + "upc/motion-poster.jpg", 1920, 1080),
+        film(W + "albalad/v1-film.mp4", W + "albalad/v1-film-poster.webp", 1920, 1066, true),
+        film(W + "cinematic-story/story.mp4", W + "cinematic-story/story-poster.webp", 1280, 720),
+        film(W + "37event-film.mp4", W + "37event-film-poster.jpg", 1280, 720),
+        film(W + "abunayyan-film.mp4", W + "abunayyan-film-poster.jpg", 864, 1080, true),
+        film(W + "kidana-nasma-film.mp4", W + "kidana-nasma-film-poster.jpg", 720, 1280, true),
+        film(W + "kidana-breeze-film.mp4", W + "kidana-breeze-film-poster.jpg", 720, 1280, true)
+      ]
+    },
     jamal: {
       offer: OFFER.web, href: "https://akoz20100-blip.github.io/Landing-page-/landing-pages/jamal-v2/",
       media: [
@@ -52,7 +67,6 @@
       ]
     },
 
-    albalad: { offer: OFFER.booth, media: [film(W + "albalad/v1-film.mp4", W + "albalad/v1-film-poster.webp", 1920, 1066, true)] },
     galaxy: {
       offer: OFFER.story,
       media: [film(W + "galaxy/film.mp4", W + "galaxy/film-poster.jpg", 1280, 720, true)]
@@ -67,6 +81,14 @@
       offer: OFFER.identity,
       media: pages(W + "seha-wa-dawa/", nums(range(1, 12).concat(range(14, 32, 2))), ".webp", 1600, 900)
         .concat([film(W + "seha-wa-dawa/site-scroll.mp4", W + "seha-wa-dawa/site-scroll-poster.webp", 1440, 900, true)])
+    },
+    nuzul: {
+      offer: OFFER.identity,
+      media: pages(W + "nuzul/", range(1, 12).map(function (n) { return "nuzul-" + String(n).padStart(2, "0"); }), ".webp", 1600, 900)
+    },
+    upc: {
+      offer: OFFER.identity,
+      media: pages(W + "upc/", range(1, 11).map(function (n) { return "upc-" + String(n).padStart(2, "0"); }), ".webp", 1600, 900)
     },
     "ai-course": {
       offer: OFFER.deck,

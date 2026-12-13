@@ -426,4 +426,14 @@
       bar.querySelector("a").tabIndex = past ? 0 : -1;
     }).observe(hero);
   }
+
+  /* ---- sections enter with the diagonal light wipe (CSS .rv/.in, motion-safe only) ---- */
+  if ("IntersectionObserver" in window && matchMedia("(prefers-reduced-motion:no-preference)").matches) {
+    var rv = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); rv.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".services-block, .contact, .book, .foot").forEach(function (el) {
+      el.classList.add("rv"); rv.observe(el);
+    });
+  }
 })();
