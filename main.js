@@ -20,7 +20,7 @@
     a.href = S.calendar; a.target = "_blank"; a.rel = "noopener";
   });
   document.querySelectorAll("[data-mail]").forEach(function (a) {
-    if (S.email) { a.href = "mailto:" + S.email; return; }
+    if (S.email) { a.href = "mailto:" + S.email; var t = a.querySelector("[data-cfg-email]"); if (t) t.textContent = S.email; return; }
     var row = a.closest("[data-mail-row]");
     (row || a).hidden = true;
   });
@@ -417,7 +417,7 @@
 
   /* ---- phone: WhatsApp bar once the hero is passed ---- */
   var bar = document.querySelector("[data-wabar]");
-  var hero = document.querySelector(".hero .cta");
+  var hero = document.querySelector(".hero .cta") || document.querySelector(".hero");
   if (bar && hero && "IntersectionObserver" in window) {
     new IntersectionObserver(function (es) {
       var past = !es[0].isIntersecting && es[0].boundingClientRect.top < 0;
