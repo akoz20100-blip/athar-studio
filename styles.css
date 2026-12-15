@@ -151,7 +151,7 @@ svg:has(> use){width:18px;height:18px;flex:none;fill:none;stroke:currentColor;st
 /* ---------- bar ---------- */
 .bar{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px;min-height:56px;padding-top:4px}
 .mark{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-family:var(--display);font-weight:700;font-size:var(--fs-brand);line-height:1;color:var(--ink)}
-.mark-logo{display:block;height:calc(var(--fs-brand)*.8);width:auto;aspect-ratio:5.398;fill:currentColor}
+.mark-logo{display:block;height:calc(var(--fs-brand)*.92);width:auto;aspect-ratio:4.815;fill:currentColor}
 .mark-sub{font-family:var(--sans);font-size:12px;font-weight:400;line-height:1;color:var(--muted);transform:translateY(3px)}
 .fig{--hairline-plate:var(--surface);--hairline-hi:var(--fig-hi);--hairline-edge:var(--fig-edge);--hairline-mid:var(--fig-mid);--hairline-lo:var(--fig-lo);--hairline-stroke:1}
 .fig-hero{flex:none;width:48px;margin:0;touch-action:pan-y;--hairline-plate:var(--ground);--hairline-lo:var(--fig-g-lo);--hairline-mid:var(--fig-g-mid);--hairline-edge:var(--fig-g-edge);--hairline-stroke:1.15}
@@ -723,6 +723,10 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opa
 
 /* small glass companions around the hero camera: draggable, kept small (Atheer: «أصغر، ما تكون مرة كبيرة») */
 .hero-stage{position:relative;align-self:stretch;display:flex;justify-content:center;padding-block:6px}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%;opacity:.32;filter:saturate(.8) blur(.6px);pointer-events:none}
+/* the drawing alone: no rings, glows or light bands behind it (Atheer) */
+.glow[data-bg="img"]{background:none;animation:none}
+.glow[data-bg="img"]::before{display:none}
 .hero-stage .fig-toy{position:absolute;left:var(--x);top:var(--y);width:30px;margin:0;transform:translate(-50%,-50%);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;z-index:2}
 .hero-stage .fig-toy.is-drag{cursor:grabbing}
 @media (max-width:1023px){.hero-stage .fig-toy{width:36px}}
