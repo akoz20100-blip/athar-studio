@@ -35,7 +35,7 @@
       media: [{ kind: "page", src: "assets/img/dimora-site.jpg", w: 1100, h: 688, alt: "واجهة موقع ديمورا ريزيدنس" }]
     },
     brivelle: {
-      offer: OFFER.web,
+      offer: OFFER.web, href: "sites/brivelle/",
       media: [
         { kind: "page", src: W + "brivelle/site-hero.jpg", w: 1600, h: 1000, alt: "الصفحة الرئيسية لمنصة بريڤيل" },
         { kind: "page", src: W + "brivelle/site-pricing.jpg", w: 1600, h: 1000, alt: "صفحة الباقات في منصة بريڤيل" }
