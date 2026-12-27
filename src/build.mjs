@@ -1,9 +1,9 @@
 // node src/build.mjs  →  writes index.html from src/data.mjs, src/shell.html and src/sprite.svg
-import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
+import fs from "node:fs"; import { createHash } from "node:crypto"; import path from "node:path"; import { fileURLToPath } from "node:url";
 import { ROWS, CLIENTS, SERVICES } from "./data.mjs";
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), read = (f) => fs.readFileSync(path.join(root, f), "utf8");
 const ar = (s) => String(s).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);                      // the page writes its numbers the Arabic way
-const v = (f) => { const p = path.join(root, f); if (!fs.existsSync(p)) { missing.push(f); return f; } return f + "?v=" + fs.statSync(p).size.toString(36); };
+const v = (f) => { const p = path.join(root, f); if (!fs.existsSync(p)) { missing.push(f); return f; } return f + "?v=" + (/\.(js|css)$/.test(f) ? createHash("sha1").update(fs.readFileSync(p)).digest("hex").slice(0, 8) : fs.statSync(p).size.toString(36)); };   // code by its content: a new link of the same length must reach visitors
 const missing = [], esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 const LOOPS = new Set(fs.readdirSync(path.join(root, "assets/loop")).filter((f) => f.endsWith(".mp4")).map((f) => f.slice(0, -4)));
 const SIZES = "(min-width:1280px) 330px, (min-width:1024px) 46vw, 340px";

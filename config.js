@@ -5,5 +5,5 @@ window.SITE = {
   whatsappMessage: "السلام عليكم، أبي أسأل عن مشروع",
   email: "studiosanah@gmail.com",   // empty hides every email link
   instagram: "sanahstudio.sa",      // handle without @, empty hides the footer link
-  calendar: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ0KEAGj1A2ot1kltCzWiCDFoV3uG4Q7W0nFnEAyAbwYUl3NvUWrDkA9eu4NmCB5LZ-0Nz-G8zP8"
+  calendar: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ3C3brdC2lsJbFGXEkoLJBq1Wjycz7ysGZlNXAQ6_8ivVLMv_TNjf4YwNjKQDZ87VczuVOkqY24"
 };
